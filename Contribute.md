@@ -2,6 +2,8 @@
 
 This is a guide on how to start contributing. It will covers the basics of setting up and running, and also some basic technical info about the app. The recommended git workflow is at the bottom.
 
+Note that if you have any question about any of these just ask me. Questions are welcome. I know this is a lot to take in all at once.
+
 ## The stack
 
 The server is written in Go. It uses MySQL as the database layer. There is no separate frontend framework, we only use basic static html/css with some bootstrap styling.
@@ -68,15 +70,15 @@ If the template have sub-templates, there must be a folder with the same name as
 
 These sub-templates can be named anything, but it is recommended to start with the base template name.
 
-When rendering the HTML in golang, use the function `renderHTML()`. The function is located in `gin/utils.go`. You give it a status code (usually 200 for StatusOK), a template name, and a data object.
+When rendering the HTML in gin, use the function `renderHTML()`. The function is located in `gin/utils.go`. You give it a status code (usually 200 for StatusOK), a template name, and a data object. The renderer will match the data object with the html file to render it. The data object is a map, so you can put in anything you want. For example, say, you put `data["username"] = "gus the lion"`, and then pass that `data` to `renderHTML()`, in the html you can use `{{ .username }}` and it will replace it with "gus the lion".
 
-For how exactly the templates syntax works, and how to map the data from GO to HTML, read *very carefully* the Overview section of this doc https://golang.org/pkg/text/template. This is important.
+For how exactly the templates syntax works, and how to some more complicated templating tricks like `if` and `range`, read *very carefully* the Overview section of this doc https://golang.org/pkg/text/template. This is important and should be read before you do any HTML.
 
 #### Styling
 
 - The project uses bootstrap (https://getbootstrap.com/docs/4.1/) as the css framework
 - If you don't know about bootstrap before, you should definitely read the docs and familiarize yourself with it before working on any UI stuff.
-- We have some custom bootstrap colors: in addition to primary, secondary, danger, etc... You can also use ca-yellow1, ca-yellow-2, ca-yellow3 and ca-yellow4. Like so: `btn btn-ca-yellow1` (button color) `text-ca-yellow2` (text color) `bg-ca-yellow3` (background color)
+- We have some custom bootstrap colors: in addition to primary, secondary, danger, etc... You can also use ca-yellow1, ca-yellow2, ca-yellow3 and ca-yellow4. Like so: `btn btn-ca-yellow1` (button color) `text-ca-yellow2` (text color) `bg-ca-yellow3` (background color)
 
 #### GitHub workflow
 
