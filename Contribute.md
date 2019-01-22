@@ -51,8 +51,8 @@ If you're not sure whether or not the db was installed correctly, just try to ru
 
 Some knowledge is required. Most of them come from reading documentations, and the rest are from reading the code to understand what it's doing. Here are a list of the go packages being used:
 
-- gin: ([github](https://github.com/gin-gonic/gin) - gin is the web framework. skim through the github and read some code to get a feel.
-- gorm: ([github](https://github.com/jinzhu/gorm) [guide](http://gorm.io/)) - gorm is the database layer and connect to the mysql server. Should skim through the guide.
+- gin: ([github link](https://github.com/gin-gonic/gin)) - gin is the web framework. skim through the github and read some code to get a feel.
+- gorm: ([github link](https://github.com/jinzhu/gorm) [guide link](http://gorm.io/)) - gorm is the database layer and connect to the mysql server. Should skim through the guide.
 - gin middlewares:
   - sessions: used to save data across requests. Look at examples [here](https://github.com/gin-contrib/sessions)
   - authentication: we use jwt for authentication. This has already been implemented so you don't need to worry. But it is useful to dig deep into if you want. They're in the file `gin/middlewares.go` and `jwt/jwt.go`.
